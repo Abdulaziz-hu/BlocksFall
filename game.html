@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlocksFall</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-svg" viewBox="0 0 64 64" width="28" height="28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="14" class="mark-bg"/>
+          <rect x="14" y="14" width="16" height="16" rx="4" fill="#E06D3B"/>
+          <rect x="34" y="14" width="16" height="16" rx="4" class="mark-fg"/>
+          <rect x="14" y="34" width="16" height="16" rx="4" class="mark-fg"/>
+          <rect x="34" y="34" width="16" height="16" rx="4" class="mark-dim"/>
+        </svg>
+        <h1>Blocks<span>Fall</span></h1>
+      </div>
+
+      <div class="toolbar">
+        <button id="vfxToggle" class="icon-btn active" type="button" title="Toggle visual effects" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+          <span>VFX</span>
+        </button>
+
+        <button id="sfxToggle" class="icon-btn" type="button" title="Toggle sound effects" aria-pressed="false">
+          <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
+          <span>SFX</span>
+        </button>
+
+        <button id="themeToggle" class="icon-btn" type="button" title="Switch light/dark theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="side">
+        <div class="box">
+          <div class="box-title">
+            <span>Hold</span>
+            <kbd>C</kbd>
+          </div>
+          <canvas id="holdCanvas" width="112" height="84"></canvas>
+        </div>
+
+        <div class="box stats">
+          <div class="stat">
+            <span class="stat-label">Score</span>
+            <span class="stat-val" id="score">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Best</span>
+            <span class="stat-val accent" id="highScore">0</span>
+          </div>
+          <div class="stat-row">
+            <div class="stat">
+              <span class="stat-label">Level</span>
+              <span class="stat-val sm" id="level">1</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Lines</span>
+              <span class="stat-val sm" id="lines">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button id="pauseBtn" class="btn secondary" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+            <span id="pauseLabel">Pause</span>
+          </button>
+          <button id="restartBtn" class="btn secondary" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Restart</span>
+          </button>
+        </div>
+      </aside>
+
+      <section class="board-frame" id="boardFrame">
+        <canvas id="board" width="300" height="600"></canvas>
+        <div class="floating-layer" id="floatingLayer"></div>
+        <div class="overlay" id="overlay">
+          <div class="overlay-inner">
+            <svg class="overlay-logo" viewBox="0 0 64 64" width="44" height="44" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="14" class="mark-bg"/>
+              <rect x="14" y="14" width="16" height="16" rx="4" fill="#E06D3B"/>
+              <rect x="34" y="14" width="16" height="16" rx="4" class="mark-fg"/>
+              <rect x="14" y="34" width="16" height="16" rx="4" class="mark-fg"/>
+              <rect x="34" y="34" width="16" height="16" rx="4" class="mark-dim"/>
+            </svg>
+            <h2 id="overlayTitle">BlocksFall</h2>
+            <p id="overlayText">Stack falling shapes, clear full rows, and beat your best score.</p>
+            <button id="startBtn" class="btn primary" type="button">Play</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <div class="box">
+          <div class="box-title">
+            <span>Next</span>
+          </div>
+          <canvas id="nextCanvas" width="112" height="252"></canvas>
+        </div>
+
+        <div class="box controls">
+          <div class="box-title"><span>Keys</span></div>
+          <ul>
+            <li><span>Move</span><span class="keys"><kbd>←</kbd><kbd>→</kbd></span></li>
+            <li><span>Soft drop</span><kbd>↓</kbd></li>
+            <li><span>Hard drop</span><kbd>Space</kbd></li>
+            <li><span>Rotate</span><span class="keys"><kbd>↑</kbd><kbd>Z</kbd></span></li>
+            <li><span>Hold</span><kbd>C</kbd></li>
+            <li><span>Pause</span><kbd>P</kbd></li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <span>BlocksFall · Independent Puzzle Game</span>
+        <button id="legalBtn" class="text-link" type="button">Legal &amp; Privacy</button>
+      </div>
+      <p class="disclaimer">
+        BlocksFall is an original implementation of generic falling-block puzzle mechanics and is not affiliated with, endorsed by, sponsored by, or connected to any third-party game publisher or brand.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Clean Legal & Privacy Modal -->
+  <div class="modal hidden" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="legalTitle">Legal &amp; Privacy</h3>
+        <button id="closeLegalBtn" class="icon-btn" type="button" aria-label="Close">Close</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Non-Affiliation:</strong> BlocksFall is an independent software project built strictly around unprotectable, generic falling-block puzzle rules. It does not copy proprietary artwork, audio, trademarks, branding, or source code from any third party.</p>
+        <p><strong>Original Assets:</strong> All code, SVG brand marks, icons, styles, and synthesized Web Audio sound effects in this extension are original works licensed under the MIT License.</p>
+        <p><strong>Privacy (Local-Only):</strong> BlocksFall collects zero analytics, telemetry, or personal data. High scores and toggle preferences are stored locally in your browser via <code>chrome.storage.local</code> and never leave your device.</p>
+        <p><strong>Warranty:</strong> Provided "AS IS", without warranty of any kind. See <code>LICENSE</code> and <code>LEGAL.md</code> for full terms.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
