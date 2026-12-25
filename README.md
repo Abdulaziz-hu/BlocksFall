@@ -11,8 +11,7 @@ _The game include two themes (Dark & Light)._
 
 ## Install via Chrome Web Store
 
-> [!WARNING]
-> This extension is not yet available on the Chrome Web Store. **Do not download unofficial versions of it.** When it's available, this `README.md` will be updated with a link to the store page.
+Install it [here](https://chromewebstore.google.com/detail/danekbadeoolpbgjlocpepbndahdalma?utm_source=item-share-cb)
 
 ## Install Locally in Chrome
 1. clone the repo:
