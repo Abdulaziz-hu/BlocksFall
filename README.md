@@ -2,6 +2,10 @@
 
 Simple falling-block puzzle game Chrome extension that opens in its own tab.
 
+## Screenshots
+
+![Welcome Screen](./screenshots/welcome_screen.png)
+
 ## Install Locally in Chrome
 1. Unzip this folder.
 2. Open `chrome://extensions` and turn on **Developer mode**.

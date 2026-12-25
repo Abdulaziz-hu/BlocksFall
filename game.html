@@ -71,6 +71,20 @@
               <span class="stat-val sm" id="lines">0</span>
             </div>
           </div>
+          <div class="stat stat-time">
+            <div class="stat-time-head">
+              <span class="stat-label">Time Played</span>
+              <select id="timeUnit" class="time-select" aria-label="Time unit">
+                <option value="auto">Auto</option>
+                <option value="s">Seconds</option>
+                <option value="m">Minutes</option>
+                <option value="h">Hours</option>
+                <option value="d">Days</option>
+                <option value="w">Weeks</option>
+              </select>
+            </div>
+            <span class="stat-val sm" id="timePlayed">0s</span>
+          </div>
         </div>
 
         <div class="btn-group">
@@ -115,10 +129,10 @@
         <div class="box controls">
           <div class="box-title"><span>Keys</span></div>
           <ul>
-            <li><span>Move</span><span class="keys"><kbd>←</kbd><kbd>→</kbd></span></li>
-            <li><span>Soft drop</span><kbd>↓</kbd></li>
+            <li><span>Move</span><span class="keys"><kbd><svg class="key-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Left arrow"><path d="M6 8L2 12L6 16"/><path d="M2 12H22"/></svg></kbd><kbd><svg class="key-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Right arrow"><path d="M18 8L22 12L18 16"/><path d="M2 12H22"/></svg></kbd></span></li>
+            <li><span>Soft drop</span><kbd><svg class="key-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Down arrow"><path d="M8 18L12 22L16 18"/><path d="M12 2V22"/></svg></kbd></li>
             <li><span>Hard drop</span><kbd>Space</kbd></li>
-            <li><span>Rotate</span><span class="keys"><kbd>↑</kbd><kbd>Z</kbd></span></li>
+            <li><span>Rotate</span><span class="keys"><kbd><svg class="key-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Up arrow"><path d="M8 6L12 2L16 6"/><path d="M12 2V22"/></svg></kbd><kbd>Z</kbd></span></li>
             <li><span>Hold</span><kbd>C</kbd></li>
             <li><span>Pause</span><kbd>P</kbd></li>
           </ul>

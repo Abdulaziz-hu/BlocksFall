@@ -37,6 +37,8 @@ const scoreEl = document.getElementById("score");
 const highScoreEl = document.getElementById("highScore");
 const levelEl = document.getElementById("level");
 const linesEl = document.getElementById("lines");
+const timePlayedEl = document.getElementById("timePlayed");
+const timeUnitEl = document.getElementById("timeUnit");
 
 const overlay = document.getElementById("overlay");
 const overlayTitle = document.getElementById("overlayTitle");
@@ -66,6 +68,9 @@ let highScore = 0;
 let level = 1;
 let lines = 0;
 let combo = 0;
+let totalPlaySeconds = 0;
+let timeUnit = "auto";
+let playTimeSaveAcc = 0;
 
 let gameState = "idle";
 let lastTime = 0;
@@ -132,19 +137,30 @@ function loadState() {
       data.blockfallBest ||
       0
     );
+    totalPlaySeconds = Number(
+      (data.blocksfallData && data.blocksfallData.playSeconds) ||
+      data.blocksfallPlaySeconds ||
+      0
+    );
+    if (["auto", "s", "m", "h", "d", "w"].includes(data.timeUnit)) {
+      timeUnit = data.timeUnit;
+    }
     if (typeof data.vfxEnabled === "boolean") vfxEnabled = data.vfxEnabled;
     if (typeof data.sfxEnabled === "boolean") sfxEnabled = data.sfxEnabled;
     if (data.theme === "light" || data.theme === "dark") theme = data.theme;
     highScoreEl.textContent = highScore;
+    if (timeUnitEl) timeUnitEl.value = timeUnit;
+    renderTimePlayed();
     syncSettingUI();
   };
 
   if (hasChromeStorage) {
-    chrome.storage.local.get(["blocksfallData", "blockfallData", "blockfallBest", "vfxEnabled", "sfxEnabled", "theme"], apply);
+    chrome.storage.local.get(["blocksfallData", "blockfallData", "blockfallBest", "blocksfallPlaySeconds", "timeUnit", "vfxEnabled", "sfxEnabled", "theme"], apply);
   } else {
     try {
       apply({
         blocksfallData: JSON.parse(localStorage.getItem("blocksfallData") || "{}"),
+        timeUnit: localStorage.getItem("timeUnit") || "auto",
         vfxEnabled: localStorage.getItem("vfxEnabled") !== "false",
         sfxEnabled: localStorage.getItem("sfxEnabled") === "true",
         theme: localStorage.getItem("theme") || "dark"
@@ -155,13 +171,47 @@ function loadState() {
   }
 }
 
-function saveBestScore(val) {
-  const payload = { version: 2, best: val };
+function saveGameData() {
+  const payload = { version: 2, best: highScore, playSeconds: Math.floor(totalPlaySeconds) };
   if (hasChromeStorage) {
-    chrome.storage.local.set({ blocksfallData: payload });
+    chrome.storage.local.set({ blocksfallData: payload, blocksfallPlaySeconds: Math.floor(totalPlaySeconds) });
   } else {
     localStorage.setItem("blocksfallData", JSON.stringify(payload));
   }
+}
+
+function saveBestScore(val) {
+  highScore = val;
+  saveGameData();
+}
+
+function formatPlayTime(sec, unit) {
+  const s = Math.max(0, sec);
+  switch (unit) {
+    case "s": return `${Math.floor(s).toLocaleString()}s`;
+    case "m": return `${(s / 60).toFixed(2)}m`;
+    case "h": return `${(s / 3600).toFixed(2)}h`;
+    case "d": return `${(s / 86400).toFixed(3)}d`;
+    case "w": return `${(s / 604800).toFixed(4)}w`;
+    default: {
+      const whole = Math.floor(s);
+      const d = Math.floor(whole / 86400);
+      const h = Math.floor((whole % 86400) / 3600);
+      const m = Math.floor((whole % 3600) / 60);
+      const rem = whole % 60;
+      const parts = [];
+      if (d > 0) parts.push(`${d}d`);
+      if (h > 0 || d > 0) parts.push(`${h}h`);
+      if (m > 0 || h > 0 || d > 0) parts.push(`${m}m`);
+      parts.push(`${rem}s`);
+      return parts.join(" ");
+    }
+  }
+}
+
+function renderTimePlayed() {
+  if (!timePlayedEl) return;
+  timePlayedEl.textContent = formatPlayTime(totalPlaySeconds, timeUnit);
 }
 
 function saveSetting(key, val) {
@@ -571,6 +621,7 @@ function startGame() {
 
 function togglePause() {
   if (gameState === "playing") {
+    saveGameData();
     gameState = "paused";
     overlayTitle.textContent = "Paused";
     overlayText.textContent = "Press P or Resume to continue.";
@@ -587,6 +638,7 @@ function togglePause() {
 }
 
 function triggerGameOver() {
+  saveGameData();
   gameState = "gameover";
   sfx.over();
   overlayTitle.textContent = "Game Over";
@@ -599,6 +651,13 @@ function loop(time) {
   if (gameState !== "playing") return;
   const dt = Math.min(0.05, (time - lastTime) / 1000);
   lastTime = time;
+  totalPlaySeconds += dt;
+  playTimeSaveAcc += dt;
+  renderTimePlayed();
+  if (playTimeSaveAcc >= 2) {
+    playTimeSaveAcc = 0;
+    saveGameData();
+  }
   dropCounter += dt * 1000;
   if (dropCounter >= getDropInterval()) {
     if (!collides(current, 0, 1)) current.y += 1;
@@ -674,6 +733,18 @@ legalBtn.addEventListener("click", () => legalModal.classList.remove("hidden"));
 closeLegalBtn.addEventListener("click", () => legalModal.classList.add("hidden"));
 legalModal.addEventListener("click", (e) => {
   if (e.target === legalModal) legalModal.classList.add("hidden");
+});
+
+if (timeUnitEl) {
+  timeUnitEl.addEventListener("change", () => {
+    timeUnit = timeUnitEl.value;
+    saveSetting("timeUnit", timeUnit);
+    renderTimePlayed();
+  });
+}
+
+window.addEventListener("beforeunload", () => {
+  if (gameState === "playing") saveGameData();
 });
 
 loadState();
