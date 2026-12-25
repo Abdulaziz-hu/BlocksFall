@@ -20,7 +20,7 @@ BlocksFall does not collect, send, sell, or share any personal data, web history
 - Permissions used: `tabs` (to open or bring back the game tab) and `storage` (to save your best score and settings).
 
 ## 4. License and No Warranty
-BlocksFall is shared under the MIT License (see `LICENSE`). It is provided "AS IS" with no warranty of any kind. The author is not responsible for any claim, loss, or damage from using or sharing this software.
+BlocksFall is shared under the **MIT License** (see [LICENSE](LICENSE)). It is provided "AS IS" with no warranty of any kind. The author is not responsible for any claim, loss, or damage from using or sharing this software.
 
 ## 5. Contact for Concerns
 If you believe anything in BlocksFall breaks your rights, please open an issue on the project page or send an email to [aziz.f.alhuzami@gmail.com](mailto:aziz.f.alhuzami@gmail.com). Any real concern will be checked and fixed right away.

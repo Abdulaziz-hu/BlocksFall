@@ -1,13 +1,24 @@
-# BlocksFall
+# BlocksFall (Official Repository)
 
 Simple falling-block puzzle game Chrome extension that opens in its own tab.
 
 ## Screenshots
+_The game include two themes (Dark & Light)._
 
-![Welcome Screen](./screenshots/welcome_screen.png)
+| Welcome Screen | Playing Screen | Game Over Screen |
+| --- | --- | --- |
+| ![Welcome Screen](./screenshots/welcome_screen.png) | ![Playing Screen](./screenshots/playing_screen.png) | ![Game Over Screen](./screenshots/game_over_screen.png) |
+
+## Install via Chrome Web Store
+
+> [!WARNING]
+> This extension is not yet available on the Chrome Web Store. **Do not download unofficial versions of it.** When it's available, this `README.md` will be updated with a link to the store page.
 
 ## Install Locally in Chrome
-1. Unzip this folder.
+1. clone the repo:
+  ```
+  git clone https://github.com/Abdulaziz-hu/BlocksFall.git
+  ```
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and select this folder.
 4. Click the **BlocksFall** icon in your toolbar.
@@ -18,4 +29,4 @@ Simple falling-block puzzle game Chrome extension that opens in its own tab.
 - `icons/icon16.png`, `icon48.png`, `icon128.png`: Extension toolbar icons.
 
 ## Legal and Privacy
-See `LEGAL.md` and `LICENSE`, or click **Legal and Privacy** at the bottom of the game page.
+See [LEGAL.md](LEGAL.md) and [LICENSE](LICENSE), or click **Legal and Privacy** at the bottom of the game page.
