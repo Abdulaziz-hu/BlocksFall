@@ -1,24 +1,26 @@
-# Legal Notice, Non-Affiliation & Clean-Room Statement
+# Legal Notice, Non-Affiliation, and Clean-Room Statement
 
-## 1. Independent Development & Non-Affiliation
-**BlocksFall** is an independent, original software project. It is **not** affiliated with, endorsed by, sponsored by, authorized by, or associated with any third-party game publisher, trademark holder, or corporate entity.
+## 1. Independent Work and No Link to Other Brands
+BlocksFall is an independent software project built from scratch by one developer. It is not linked to, backed by, paid for, approved by, or made with any other game company, publisher, or brand.
 
-## 2. Game Mechanics & Intellectual Property
-BlocksFall implements abstract, unprotectable falling-block puzzle mechanics (arranging geometric blocks on a rectangular grid to clear completed horizontal rows). Copyright law protects specific creative expression (code, artwork, audio, text, branding), not abstract game rules or ideas.
+## 2. Game Rules and Rights
+BlocksFall uses basic falling-block puzzle rules: moving and turning simple shapes on a grid to clear full rows. Under copyright law, basic game rules and ideas cannot be owned. Only the specific way a game is written, drawn, named, and sounded out can be owned.
 
-Accordingly, BlocksFall:
-- Uses an original name (**BlocksFall**), original SVG logo mark, original wordmark, and original UI layout.
-- Contains zero copied source code, textures, sprites, sound recordings, music, or prose from any third-party title.
-- Synthesizes optional sound effects procedurally at runtime via the browser's Web Audio API.
-- Uses open-source typography (Google Fonts: *Inter* and *JetBrains Mono*) and original inline SVG UI icons.
+To stay fully clear of any third-party rights, BlocksFall:
+- Uses its own name (BlocksFall), its own SVG logo mark, its own wordmark, and its own page layout.
+- Does not copy any code, art, images, shapes, textures, sounds, music, text, or look-and-feel from any other game.
+- Does not use any third-party game names, logos, or brand terms in the game title, code, or interface.
+- Makes all optional sound effects live in the browser with the Web Audio API.
+- Uses open fonts (Inter and JetBrains Mono from Google Fonts) and its own inline SVG icons.
+- Uses neutral piece names, a neutral score table, and a simple flat visual style.
 
-## 3. Privacy Policy (Local-Only Data)
-BlocksFall does **not** collect, transmit, sell, or share any personal data, browsing history, analytics, or telemetry.
-- All data (high score, VFX/SFX toggles, theme preference) is stored exclusively on the user's device using `chrome.storage.local`.
-- Permissions requested: `tabs` (to open or focus the game tab) and `storage` (to persist your best score and preferences across updates).
+## 3. No Data Collection (Local Only)
+BlocksFall does not collect, send, sell, or share any personal data, web history, usage stats, or tracking data.
+- Your best score and settings (VFX, SFX, and light or dark mode) stay only on your device inside `chrome.storage.local`.
+- Permissions used: `tabs` (to open or bring back the game tab) and `storage` (to save your best score and settings).
 
-## 4. Open-Source License & Disclaimer of Warranty
-BlocksFall is distributed under the **MIT License** (see `LICENSE`), provided **"AS IS"** without warranty of any kind, express or implied.
+## 4. License and No Warranty
+BlocksFall is shared under the MIT License (see `LICENSE`). It is provided "AS IS" with no warranty of any kind. The author is not responsible for any claim, loss, or damage from using or sharing this software.
 
-## 5. Notice & Takedown Contact
-If any party believes any asset or wording in a distribution of BlocksFall raises a legitimate intellectual property concern, please open an issue on the project repository for prompt review and resolution or contact me [here](mailto:aziz.f.alhuzami@gmail.com).
+## 5. Contact for Concerns
+If you believe anything in BlocksFall breaks your rights, please open an issue on the project page or send an email to [aziz.f.alhuzami@gmail.com](mailto:aziz.f.alhuzami@gmail.com). Any real concern will be checked and fixed right away.

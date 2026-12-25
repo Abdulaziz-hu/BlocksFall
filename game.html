@@ -14,7 +14,7 @@
   <div class="shell">
     <header class="topbar">
       <div class="brand">
-        <svg class="brand-svg" viewBox="0 0 64 64" width="28" height="28" fill="none" aria-hidden="true">
+        <svg class="brand-svg" viewBox="0 0 64 64" width="36" height="36" fill="none" aria-hidden="true">
           <rect x="2" y="2" width="60" height="60" rx="14" class="mark-bg"/>
           <rect x="14" y="14" width="16" height="16" rx="4" fill="#E06D3B"/>
           <rect x="34" y="14" width="16" height="16" rx="4" class="mark-fg"/>
@@ -49,7 +49,7 @@
             <span>Hold</span>
             <kbd>C</kbd>
           </div>
-          <canvas id="holdCanvas" width="112" height="84"></canvas>
+          <canvas id="holdCanvas" width="152" height="112"></canvas>
         </div>
 
         <div class="box stats">
@@ -86,11 +86,11 @@
       </aside>
 
       <section class="board-frame" id="boardFrame">
-        <canvas id="board" width="300" height="600"></canvas>
+        <canvas id="board" width="400" height="800"></canvas>
         <div class="floating-layer" id="floatingLayer"></div>
         <div class="overlay" id="overlay">
           <div class="overlay-inner">
-            <svg class="overlay-logo" viewBox="0 0 64 64" width="44" height="44" fill="none" aria-hidden="true">
+            <svg class="overlay-logo" viewBox="0 0 64 64" width="56" height="56" fill="none" aria-hidden="true">
               <rect x="2" y="2" width="60" height="60" rx="14" class="mark-bg"/>
               <rect x="14" y="14" width="16" height="16" rx="4" fill="#E06D3B"/>
               <rect x="34" y="14" width="16" height="16" rx="4" class="mark-fg"/>
@@ -109,13 +109,13 @@
           <div class="box-title">
             <span>Next</span>
           </div>
-          <canvas id="nextCanvas" width="112" height="252"></canvas>
+          <canvas id="nextCanvas" width="152" height="336"></canvas>
         </div>
 
         <div class="box controls">
           <div class="box-title"><span>Keys</span></div>
           <ul>
-            <li><span>Move</span><span class="keys"><kbd>←</kbd><kbd>→</kbd></span></li>
+            <li><span>Move</span><span class="keys"><kbd><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-move-left preview-icon"><path d="m6 8-4 4 4 4"/><path d="M2 12h20"/></svg></kbd><kbd>→</kbd></span></li>
             <li><span>Soft drop</span><kbd>↓</kbd></li>
             <li><span>Hard drop</span><kbd>Space</kbd></li>
             <li><span>Rotate</span><span class="keys"><kbd>↑</kbd><kbd>Z</kbd></span></li>
@@ -129,10 +129,10 @@
     <footer class="footer">
       <div class="footer-links">
         <span>BlocksFall · Independent Puzzle Game</span>
-        <button id="legalBtn" class="text-link" type="button">Legal &amp; Privacy</button>
+        <button id="legalBtn" class="text-link" type="button">Legal and Privacy</button>
       </div>
       <p class="disclaimer">
-        BlocksFall is an original implementation of generic falling-block puzzle mechanics and is not affiliated with, endorsed by, sponsored by, or connected to any third-party game publisher or brand.
+        BlocksFall is an original game using basic falling-block rules. It is not linked to, backed by, or made with any other game company or brand.
       </p>
     </footer>
   </div>
@@ -141,14 +141,14 @@
   <div class="modal hidden" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="legalTitle">Legal &amp; Privacy</h3>
+        <h3 id="legalTitle">Legal and Privacy</h3>
         <button id="closeLegalBtn" class="icon-btn" type="button" aria-label="Close">Close</button>
       </div>
       <div class="modal-body">
-        <p><strong>Non-Affiliation:</strong> BlocksFall is an independent software project built strictly around unprotectable, generic falling-block puzzle rules. It does not copy proprietary artwork, audio, trademarks, branding, or source code from any third party.</p>
-        <p><strong>Original Assets:</strong> All code, SVG brand marks, icons, styles, and synthesized Web Audio sound effects in this extension are original works licensed under the MIT License.</p>
-        <p><strong>Privacy (Local-Only):</strong> BlocksFall collects zero analytics, telemetry, or personal data. High scores and toggle preferences are stored locally in your browser via <code>chrome.storage.local</code> and never leave your device.</p>
-        <p><strong>Warranty:</strong> Provided "AS IS", without warranty of any kind. See <code>LICENSE</code> and <code>LEGAL.md</code> for full terms.</p>
+        <p><strong>No Link to Other Brands:</strong> BlocksFall is an independent game built from scratch around basic falling-block rules. Basic rules cannot be owned. It does not copy code, art, sounds, names, or look-and-feel from any other game or company.</p>
+        <p><strong>Original Work:</strong> All code, SVG logos, icons, styles, and live Web Audio sound effects are original and shared under the MIT License.</p>
+        <p><strong>Privacy (Local Only):</strong> BlocksFall collects no tracking data, usage stats, or personal info. Your best score and settings stay only on your device in <code>chrome.storage.local</code>.</p>
+        <p><strong>Warranty and Contact:</strong> Provided "AS IS" with no warranty. See <a href="https://github.com/Abdulaziz-hu/BlocksFall/blob/main/LICENSE" target="_blank" class="links">LICENSE (MIT)</a> and <a href="https://github.com/Abdulaziz-hu/BlocksFall/blob/main/LEGAL.md" target="_blank" class="links">LEGAL.md</a> for full details, or email <a href="mailto:aziz.f.alhuzami@gmail.com" target="_blank" class="links">aziz.f.alhuzami@gmail.com</a> with any concern.</p>
       </div>
     </div>
   </div>

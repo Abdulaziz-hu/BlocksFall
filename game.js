@@ -1,6 +1,6 @@
 const COLS = 10;
 const ROWS = 20;
-const BLOCK = 30;
+const BLOCK = 40;
 
 const COLORS = {
   I: "#3c9ec2",
@@ -258,7 +258,7 @@ function showFloatingText(text, row) {
   const el = document.createElement("div");
   el.className = "float-text";
   el.textContent = text;
-  el.style.top = `${Math.max(16, row * BLOCK)}px`;
+  el.style.top = `${Math.max(20, row * BLOCK)}px`;
   floatingLayer.appendChild(el);
   setTimeout(() => el.remove(), 720);
 }
@@ -519,7 +519,7 @@ function drawBoard(dt) {
   }
 }
 
-function drawMiniPiece(context, type, cx, cy, size = 20) {
+function drawMiniPiece(context, type, cx, cy, size = 26) {
   if (!type) return;
   const matrix = SHAPES[type];
   const sx = cx - (matrix[0].length * size) / 2;
@@ -539,9 +539,9 @@ function drawMiniPiece(context, type, cx, cy, size = 20) {
 
 function drawPreviews() {
   holdCtx.clearRect(0, 0, holdCanvas.width, holdCanvas.height);
-  if (holdType) drawMiniPiece(holdCtx, holdType, holdCanvas.width / 2, holdCanvas.height / 2 + 4, 20);
+  if (holdType) drawMiniPiece(holdCtx, holdType, holdCanvas.width / 2, holdCanvas.height / 2 + 6, 26);
   nextCtx.clearRect(0, 0, nextCanvas.width, nextCanvas.height);
-  nextQueue.forEach((type, i) => drawMiniPiece(nextCtx, type, nextCanvas.width / 2, 42 + i * 80, 20));
+  nextQueue.forEach((type, i) => drawMiniPiece(nextCtx, type, nextCanvas.width / 2, 58 + i * 108, 26));
 }
 
 function startGame() {
